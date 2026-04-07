@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ExternalLink, ArrowUpRight, Code } from "lucide-react";
+import { ExternalLink, ArrowUpRight } from "lucide-react";
 
 // Inline Brand Icons for older Lucide versions
 const GitHubSVG = ({ className = "h-4 w-4" }: { className?: string }) => (

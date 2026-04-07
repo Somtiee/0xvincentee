@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Globe, ExternalLink } from "lucide-react";
+import { motion, type Variants } from "framer-motion";
+import { Globe } from "lucide-react";
 
 // Inline Brand Icons for older Lucide versions
 const GitHubSVG = () => (
@@ -60,7 +60,7 @@ interface ProjectCardProps {
   type: "laptop" | "phone";
 }
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: (index: number) => ({
     opacity: 1,
@@ -74,12 +74,12 @@ const containerVariants = {
   }),
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 15 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
   },
 };
 

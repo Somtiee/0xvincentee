@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Send, MessageSquare, MessageCircle } from "lucide-react";
+import { motion, type Variants } from "framer-motion";
+import { Send, MessageSquare } from "lucide-react";
 
 // Inline Brand Icons (Older Lucide support)
 const GitHubSVG = ({ className = "h-5 w-5" }: { className?: string }) => (
@@ -16,7 +16,7 @@ const XSVG = ({ className = "h-5 w-5" }: { className?: string }) => (
   </svg>
 );
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
   show: {
     opacity: 1,
@@ -28,7 +28,7 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   show: {
     opacity: 1,
