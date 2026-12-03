@@ -1,0 +1,27 @@
+# Portfolio audit
+
+Reviewed 3 December 2026. The local portfolio was already cloned at `D:\0xvincentee` and started with a clean working tree. `master` and `origin/master` both pointed to `e341025`. The local branch `codex/portfolio-backup-2026-12-03` preserves that commit. Work takes place on `codex/portfolio-rebuild`.
+
+## Existing architecture
+
+| Area | Findings |
+| --- | --- |
+| Application | Next.js 15 App Router, React 19, strict TypeScript with the `@/*` alias, Tailwind CSS 4 and PostCSS. Framer Motion animates the homepage. Next Themes controls light and dark mode. Lucide supplies icons. |
+| Routes | One application route at `/`. `app/layout.tsx` renders shared navigation and Vercel Analytics. The homepage assembles hero, about, featured work, additional work, skills, contact and footer. Navigation also uses section anchors. |
+| Project content | Flagships and additional work were independent hard-coded arrays. The hero, about and metadata repeated the old SwapArc and BulkBlast positioning. The previous project cards all displayed “Live” regardless of maturity. |
+| Assets | The repository contains the existing portraits, raster résumé variants, icons and historical SwapArc/BulkBlast screenshots. These remain available in source. The résumé link and existing contact paths are preserved locally. |
+| Git | `origin` uses HTTPS at `github.com/Somtiee/0xvincentee`. Local `master` tracks `origin/master` and GitHub reports `master` as the default. |
+| Vercel | The public Vercel URL returned HTTP 200 in Playwright. No local `vercel.json`, linked `.vercel/project.json` or checked-in Vercel workflow was present. GitHub's public deployment API showed three Vercel bot entries labelled `Production`, including the baseline commit `e341025`. The authenticated Vercel dashboard, branch mapping, environment variables and build overrides were outside the public audit. |
+| Build baseline | `package.json` requested Next.js and eslint-config-next at `^15.4.2`, while the committed lockfile resolved `15.2.4`. The starting `node_modules` was incomplete, and `npm ci` failed on the manifest/lockfile mismatch. Regenerating the lockfile within the existing manifest ranges resolved both packages to `15.5.29`. An offline `npm ci --dry-run` then passed. |
+
+[Current portfolio](https://0xvincentee.vercel.app/) · [Portfolio repository](https://github.com/Somtiee/0xvincentee) · [Public GitHub deployment records](https://api.github.com/repos/Somtiee/0xvincentee/deployments)
+
+## Research coverage
+
+- The unauthenticated GitHub repository API returned 20 public repos, including one fork and the portfolio itself. I used descriptions, homepages, push dates and default branches as an index, then checked the selected projects against repository documentation and public deployments. Push dates indicate public activity and have no bearing on production readiness. [GitHub profile](https://github.com/Somtiee) · [Public repository inventory](https://api.github.com/users/Somtiee/repos?per_page=100&sort=pushed)
+- I read the relevant local project folders and documentation, including CineInk, ChainReady, ReeKlaim, St Helena Customs Calculator, SchemWeave, FlowPilot, VERIDOCS, QuoraMind, FLOWRIQ, DecenDrive, LOOPTERNITY, SwapArc and other nearby app candidates. A local commit, folder name or test artifact was used only as local evidence. Credentials, wallet profiles and unrelated personal directories were outside the audit.
+- Direct X access was unavailable to the public text research tool. Indexed copies show a 23 November ReeKlaim announcement, a 28 November ChainReady announcement and an older SwapArc testnet announcement. An indexed Praetor announcement provided a lead with insufficient corroboration for inclusion. [ReeKlaim announcement](https://x.com/0xVincentee/status/2124766412312887587) · [Indexed ReeKlaim post](https://www.xitter.cf/0xVincentee/status/2124766412312887587) · [Indexed ChainReady announcement](https://www.teapawt.org/folarihn/reposts) · [Indexed profile](https://www.sotwe.com/0xVincentee?lang=en)
+- The organizer pages corroborate ReeKlaim’s Build Before Q-Day entry and FLOWRIQ’s Nimiq Mini Apps Competition submission. The ChainReady repo confirms that it was built for QIE Hackathon 3.0 and that final submission and mainnet publication still had gates. CineInk’s repository and site describe it as an independent Vast.ai showcase entry. No competition placement was established for any of those entries. [ReeKlaim entry](https://build.qorechain.io/p/reeklaim) · [FLOWRIQ entry](https://miniappscompetition.com/submissions/cycle1/Somtiee) · [ChainReady project materials](https://github.com/Somtiee/CHAINREADY/tree/main/submission) · [CineInk documentation](https://github.com/Somtiee/CineInk)
+- ConfPay’s old “2nd place” wording could not be corroborated by organizer results or the repository’s hackathon summary. SignalLab’s specific “featured” recognition was also unverified. Other retired assertions include BulkBlast’s zero failed transactions, five “production-grade” releases, VinXplorer’s old chain count and generic compliance wording, and SwapArc’s ArcLens recognition. The project records preserve supported scope and historical work. [ConfPay source](https://github.com/Somtiee/confpay) · [SignalLab source](https://github.com/Somtiee/signallab) · [Tapestry track results](https://blog.usetapestry.dev/p/solana-graveyard-hackathon)
+
+See [Project curation](PROJECT_CURATION.md) for the evidence and decision for each candidate.

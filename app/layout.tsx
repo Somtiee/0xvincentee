@@ -1,62 +1,55 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
-import { Navbar } from "@/components/navbar";
+import { SiteFooter, ContactSection } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
+import { site } from "@/lib/site";
+import { personData, StructuredData } from "@/components/structured-data";
 import "./globals.css";
 
+const displayFont = localFont({
+  src: [
+    { path: "./fonts/newsreader-latin.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/newsreader-italic-latin.woff2", weight: "200 800", style: "italic" },
+  ],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const textFont = localFont({
+  src: "./fonts/geist-latin.woff2",
+  weight: "100 900",
+  variable: "--font-body",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
-  title: "Vincent | 0xVincentee - Full-Stack Blockchain Engineer",
-  description: "Full-Stack Blockchain Engineer building @swaparc_app & @BulkBlast_app. Shipped production-grade DeFi, privacy, and mobile tools across Solana & Arc. Ex-Solana Hackathon builder.",
-  keywords: ["Blockchain", "Solana", "Next.js", "Smart Contracts", "DeFi", "Software Engineer", "0xVincentee"],
-  authors: [{ name: "Vincent" }],
-  openGraph: {
-    title: "Vincent | 0xVincentee",
-    description: "Full-Stack Blockchain Engineer building the future of DeFi and Mobile tools.",
-    url: "https://0xvincentee.com",
-    siteName: "0xVincentee Portfolio",
-    images: [
-      {
-        url: "/profile-color.png",
-        width: 800,
-        height: 800,
-        alt: "Vincent profile image",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Vincent — " + site.role,
+    template: "%s | Vincent",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vincent | 0xVincentee",
-    description: "Full-Stack Blockchain Engineer building the future of DeFi and Mobile tools.",
-    creator: "@0xVincentee",
-    images: ["/profile-color.png"],
-  },
-  icons: {
-    icon: "/profile-color.png",
-    shortcut: "/profile-color.png",
-    apple: "/profile-color.png",
-  },
+  description: site.description,
+  authors: [{ name: site.name }],
+  openGraph: { title: "Vincent — " + site.role, description: site.description, images: ["/opengraph-image"], url: site.url, type: "website" },
+  twitter: { card: "summary_large_image", title: "Vincent — " + site.role, description: site.description, images: ["/opengraph-image"], creator: "@0xVincentee" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <Navbar />
+    <html lang="en" suppressHydrationWarning className={displayFont.variable + " " + textFont.variable}>
+      <body>
+        <StructuredData data={personData} />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <a href="#main" className="skip-link">Skip to content</a>
+          <SiteHeader />
           {children}
+          <ContactSection />
+          <SiteFooter />
         </ThemeProvider>
-        <Analytics />
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

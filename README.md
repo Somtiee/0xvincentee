@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vincent’s portfolio
 
-## Getting Started
+The site presents AI creative tools, developer infrastructure, and full-stack projects. CineInk, ChainReady, and ReeKlaim are the featured case studies. SwapArc and BulkBlast appear in the project archive.
 
-First, run the development server:
+[Live portfolio](https://0xvincentee.vercel.app/) · [Source repository](https://github.com/somtiee/0xVincentee)
 
-```bash
+## Stack and local development
+
+The portfolio uses Next.js App Router, React, TypeScript, plain CSS, locally hosted variable fonts, Lucide icons, and next-themes. Pages and case studies are generated at build time. Vercel Analytics is the site’s hosting integration.
+
+Use Node.js 22 or a newer supported LTS version and npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. Before releasing, run the static checks and build the production server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The production browser runner in [docs/qa/review.cjs](docs/qa/review.cjs) covers routes, viewport widths, themes, keyboard behavior, and accessibility. It expects Playwright and axe-core to be available to the runner. See [Design QA](docs/DESIGN_QA.md) for setup and evidence.
 
-## Learn More
+## Projects and assets
 
-To learn more about Next.js, take a look at the following resources:
+Edit [lib/projects.ts](lib/projects.ts) to update status, summaries, case studies, source links, and evidence. The flagship, selected, and archive tiers control where a project appears. Keep an existing slug when revising an entry so published links stay valid. For prototypes and previews, document the available demo flow and its limitations.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Product captures are optimized WebP files in `public/projects/<slug>/`. Record each image’s dimensions and alternative text in the catalog, and its provenance in [the asset manifest](docs/ASSET_MANIFEST.md). Fonts and their licenses live in `app/fonts/`. Browser QA screenshots and results live in `docs/qa/`, outside the web root.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The existing GitHub repository deploys through its Vercel integration. The production branch is `master`, and the production domain is `0xvincentee.vercel.app`. Use the existing project’s Next.js build settings. After the production branch advances, verify the linked deployment and check the live homepage, project pages, and contact links. [Release evidence](docs/RELEASE_REPORT.md)
