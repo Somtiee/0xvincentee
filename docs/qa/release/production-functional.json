@@ -1,0 +1,192 @@
+{
+  "base": "https://0xvincentee.vercel.app",
+  "logs": [
+    {
+      "width": 1440,
+      "route": "/",
+      "heading": "I build software for real-world problems.",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "route": "/work",
+      "heading": "Selected work.",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "route": "/about",
+      "heading": "I'm Vincent.",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "route": "/archive",
+      "heading": "Project archive.",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "route": "/work/cineink",
+      "heading": "CineInk",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "route": "/work/chainready",
+      "heading": "ChainReady",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "route": "/work/reeklaim",
+      "heading": "ReeKlaim",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "route": "/work/st-helena-customs",
+      "heading": "St Helena Customs Calculator",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "route": "/work/confpay",
+      "heading": "ConfPay",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "route": "/work/decendrive",
+      "heading": "DecenDrive",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "heading": "I build software for real-world problems.",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "route": "/work",
+      "heading": "Selected work.",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "route": "/about",
+      "heading": "I'm Vincent.",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "route": "/archive",
+      "heading": "Project archive.",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "route": "/work/cineink",
+      "heading": "CineInk",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "route": "/work/chainready",
+      "heading": "ChainReady",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "route": "/work/reeklaim",
+      "heading": "ReeKlaim",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "route": "/work/st-helena-customs",
+      "heading": "St Helena Customs Calculator",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "route": "/work/confpay",
+      "heading": "ConfPay",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "route": "/work/decendrive",
+      "heading": "DecenDrive",
+      "status": 200
+    }
+  ],
+  "endpoints": {
+    "/missing-page": 404,
+    "/work/missing-project": 404,
+    "/resume.png": 404,
+    "/resume-source.png": 404,
+    "/resume-preview.png": 404,
+    "/robots.txt": 200,
+    "/sitemap.xml": 200,
+    "/opengraph-image": 200
+  },
+  "internalLinks": [
+    "/",
+    "/#contact",
+    "/#main",
+    "/#work",
+    "/about",
+    "/about#contact",
+    "/about#main",
+    "/archive",
+    "/archive#contact",
+    "/archive#main",
+    "/work",
+    "/work#contact",
+    "/work#main",
+    "/work/chainready",
+    "/work/chainready#contact",
+    "/work/chainready#main",
+    "/work/cineink",
+    "/work/cineink#contact",
+    "/work/cineink#main",
+    "/work/confpay",
+    "/work/confpay#contact",
+    "/work/confpay#main",
+    "/work/decendrive",
+    "/work/decendrive#contact",
+    "/work/decendrive#main",
+    "/work/reeklaim",
+    "/work/reeklaim#contact",
+    "/work/reeklaim#main",
+    "/work/st-helena-customs",
+    "/work/st-helena-customs#contact",
+    "/work/st-helena-customs#main"
+  ],
+  "externalLinks": [
+    "https://build.qorechain.io/p/reeklaim",
+    "https://chainready.vercel.app/",
+    "https://chainready.vercel.app/verify",
+    "https://cineink.vercel.app/",
+    "https://cineink.vercel.app/#live-demo",
+    "https://cineink.vercel.app/media/flagship/the-last-lighthouse-1080p.mp4",
+    "https://confpay.vercel.app/",
+    "https://decendrive-three.vercel.app/",
+    "https://github.com/Somtiee",
+    "https://github.com/Somtiee/BulkBlast",
+    "https://github.com/Somtiee/CHAINREADY",
+    "https://github.com/Somtiee/CineInk",
+    "https://github.com/Somtiee/DECENDRIVE",
+    "https://github.com/Somtiee/REEKLAIM",
+    "https://github.com/Somtiee/ShCustomsCalculator",
+    "https://github.com/Somtiee/confpay",
+    "https://github.com/Somtiee/swaparc",
+    "https://reeklaim.vercel.app/",
+    "https://sh-customs-calculator.vercel.app/",
+    "https://x.com/0xVincentee",
+    "https://youtu.be/4d4paa653BE"
+  ],
+  "failures": []
+}
